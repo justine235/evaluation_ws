@@ -53,9 +53,9 @@ Then fill in `.env`:
 
 ## Run
 
-1. Open the folder in VS Code.
+1. Open `demo4` itself as the folder in VS Code so the notebook runs alongside `.env`.
 2. Open `decision_vs_llm_judge.ipynb`, then **Select Kernel › Python Environments › .venv**.
-3. Run the cells from the top. The first code cell opens a browser window to sign in.
+3. Run the cells from the top. The configuration cell loads `.env`, checks all five settings, then signs in (a browser opens if needed). Existing environment variables take precedence over `.env`. Set `GPT_IS_REASONING` to `true` or `false`.
 
 ## Troubleshooting
 
@@ -63,5 +63,6 @@ Then fill in `.env`:
 |---|---|
 | `No module named ...` | The notebook isn't on `.venv`: select the kernel again, then **Restart** |
 | Kernel fails to start (`pyzmq`, `ipykernel`) | Recreate `.venv` outside OneDrive and reinstall the requirements |
+| `Set ... in .env or the environment` | Fill in every setting from `.env.example`, replace placeholders, and run from the `demo4` folder |
 | 401 or 403 on the decision judge | Add **Foundry User** on the Foundry resource for your account |
 | `response_format` error on the GPT judge | The judge deployment doesn't support JSON mode: use another chat model |
